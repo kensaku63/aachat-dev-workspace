@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>会員登録</title>
+<form>
+  <label>メールアドレス <input name="email"></label>
+  <button>登録</button>
+</form>
+<p role="status"></p>
+<script type="module">
+  import { validateEmail } from "./signup.mjs";
+  document.querySelector("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    document.querySelector("[role=status]").textContent =
+      validateEmail(event.target.elements.email.value) || "登録を受け付けました";
+  });
+</script>
+</html>
